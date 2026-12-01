@@ -9,6 +9,16 @@ async function run(query) {
     return data;
 }
 
+// Local (not UTC) calendar date as YYYY-MM-DD, optionally shifted by N days.
+// toISOString() is UTC, which is a day behind in the Philippines before 8 AM.
+function localDateString(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${d.getFullYear()}-${mm}-${dd}`;
+}
+
 function percent(part, total) {
     return total ? Math.round(part / total * 100) : 0;
 }
@@ -22,8 +32,8 @@ const api = {
             run(db.from('employee_skills').select('employee_id, skills(name)'))
         ]);
 
-        const today = new Date().toISOString().slice(0, 10);
-        const in30  = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        const today = localDateString();
+        const in30  = localDateString(30);
         const totalEmployees = employees.length;
         let activeEmployees = 0;
         for (const e of employees) {
@@ -112,8 +122,8 @@ const api = {
             run(db.from('trainings').select('id, status'))
         ]);
 
-        const today = new Date().toISOString().slice(0, 10);
-        const in30 = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        const today = localDateString();
+        const in30 = localDateString(30);
 
         const activeEmployees = (employees || []).filter(e => e.status === 'Active').length;
         const expiringCerts = (certifications || []).filter(
@@ -373,7 +383,8 @@ const api = {
     },
 
     async uploadCertificationEvidence(employeeId, file) {
-        const ext = file.name.split('.').pop();
+        const ext = (file.name.includes('.') ? file.name.split('.').pop() : 'bin')
+            .toLowerCase().replace(/[^a-z0-9]/g, '') || 'bin';
         const safePath = `${employeeId}/${Date.now()}.${ext}`;
 
         const { error } = await db.storage

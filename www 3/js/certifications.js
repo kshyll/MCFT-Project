@@ -41,10 +41,26 @@ document.addEventListener('DOMContentLoaded', async () => {
             .replace(/"/g, '&quot;');
     }
 
+    function safeUrl(url) {
+        try {
+            const u = new URL(url, location.href);
+            return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+        } catch {
+            return '';
+        }
+    }
+
+    function csvCell(value) {
+        let text = String(value ?? '');
+        // Stop spreadsheet apps from running cell contents as formulas.
+        if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
+        return `"${text.replace(/"/g, '""')}"`;
+    }
+
     function getExpiryState(cert) {
         if (!cert.expires_on) return 'Active';
-        const today = new Date().toISOString().slice(0, 10);
-        const in30 = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+        const today = localDateString();
+        const in30 = localDateString(30);
 
         if (cert.expires_on < today) return 'Expired';
         if (cert.expires_on <= in30) return 'Expiring';
@@ -99,7 +115,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ).join('');
     }
 
-    function renderTable() {
+    function getFilteredCerts() {
         const query = els.search.value.trim().toLowerCase();
         const expiryFilter = els.filterExpiry.value;
         const verifiedFilter = els.filterVerified.value;
@@ -128,6 +144,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             return true;
         });
 
+        return filtered;
+    }
+
+    function renderTable() {
+        const filtered = getFilteredCerts();
+
         if (filtered.length === 0) {
             els.tbody.innerHTML = `<tr><td colspan="7">No certification records match the current filters.</td></tr>`;
             return;
@@ -145,8 +167,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 ? `<span class="status active-status">Verified</span>`
                 : `<span class="status pending-status">Pending</span>`;
 
-            const evidenceCell = cert.evidence_url
-                ? `<a href="${escapeHtml(cert.evidence_url)}" target="_blank" rel="noopener" class="evidence-link">View File</a>`
+            const evidenceCell = safeUrl(cert.evidence_url)
+                ? `<a href="${escapeHtml(safeUrl(cert.evidence_url))}" target="_blank" rel="noopener" class="evidence-link">View File</a>`
                 : `<span class="muted-text">None</span>`;
 
             return `
@@ -197,7 +219,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         els.form.reset();
+        populateEmployeeSelect();
         if (cert) {
+            if (!allEmployees.some(e => String(e.id) === String(cert.employee_id))) {
+                const emp = cert.employees || {};
+                els.modalEmp.add(new Option(
+                    `${emp.full_name || 'Unknown Employee'} (${emp.employee_no || ''}) — inactive`,
+                    cert.employee_id
+                ));
+            }
             els.modalTitle.textContent = 'Edit Certification Record';
             els.recordId.value = cert.id;
             els.modalEmp.value = cert.employee_id;
@@ -279,9 +309,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('btn-new-cert').addEventListener('click', () => openModal());
     document.getElementById('close-cert-modal').addEventListener('click', closeModal);
     document.getElementById('cancel-cert-modal').addEventListener('click', closeModal);
+    els.modal.addEventListener('click', (e) => { if (e.target === els.modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
     els.form.addEventListener('submit', async (e) => {
         e.preventDefault();
+        if (els.modalIssued.value && els.modalExpires.value && els.modalExpires.value < els.modalIssued.value) {
+            alert('Expiry date cannot be earlier than the issue date.');
+            return;
+        }
+
         const existingId = els.recordId.value;
         const existingRecord = existingId
             ? allCerts.find(c => String(c.id) === String(existingId))
@@ -326,7 +363,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Export CSV
     document.getElementById('btn-export-certs').addEventListener('click', () => {
         const headers = ['Employee No', 'Employee Name', 'Department', 'Certification', 'Issuer', 'Issued On', 'Expires On', 'Validity Status', 'Verified'];
-        const rows = allCerts.map(c => {
+        const rows = getFilteredCerts().map(c => {
             const emp = c.employees || {};
             return [
                 emp.employee_no || '',
@@ -342,10 +379,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
 
         const csv = [headers, ...rows]
-            .map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
-            .join('\n');
+            .map(row => row.map(csvCell).join(','))
+            .join('\r\n');
 
-        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;

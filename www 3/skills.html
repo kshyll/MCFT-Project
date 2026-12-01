@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Skills Matrix | MCFT</title>
     <link rel="stylesheet" href="css/styles.css" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -65,7 +65,8 @@
         <header class="topbar" id="topbar">
             <div class="page-heading" id="page-heading">
                 <h1 id="page-title">Workforce Skills Matrix</h1>
-                <p id="page-subtitle">Compare technical capabilities, proficiency levels, and verification statuses across teams.</p>
+                <p id="page-subtitle">Compare technical capabilities, proficiency levels, and verification statuses
+                    across teams.</p>
             </div>
 
             <div class="header-actions" id="header-actions">
@@ -296,6 +297,34 @@
     <script src="js/session.js"></script>
     <script src="js/skills.js"></script>
     <script>lucide.createIcons();</script>
+    
+    <!-- Coming-soon overlay -->
+    <style>
+        .coming-soon-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 125px;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg, #fafafa);
+        }
+
+        .coming-soon-overlay h2 {
+            margin: 0;
+            font-size: 32px;
+            letter-spacing: .5px;
+            color: var(--ink, #222);
+            text-align: center;
+        }
+    </style>
+    <div class="coming-soon-overlay">
+        <h2>NOTHING TO SEE HERE YET!</h2>
+    </div>
+
 </body>
 
 </html>

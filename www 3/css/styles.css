@@ -21,6 +21,7 @@
     --bg: #fafafa;
     --shadow: 0 10px 24px rgba(0, 0, 0, .08);
     --radius: 17px;
+    --gradient: linear-gradient(90deg, #e21b87 0%, #8fb8f1 100%);
 }
 
 body {

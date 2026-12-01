@@ -21,8 +21,8 @@ let allEmployeesCache = [];
 let selectedEmployeeId = null;
 
 function getCertStatusBadge(cert) {
-    const today = new Date().toISOString().slice(0, 10);
-    const in30 = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    const today = localDateString();
+    const in30 = localDateString(30);
 
     if (cert.expires_on && cert.expires_on < today) {
         return '<span class="status expired-status">Expired</span>';

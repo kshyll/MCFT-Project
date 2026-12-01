@@ -214,6 +214,33 @@
     <script src="js/session.js"></script>
     <script src="js/reports.js"></script>
     <script>lucide.createIcons();</script>
+<!-- Coming-soon overlay -->
+<style>
+    .coming-soon-overlay {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 125px;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--bg, #fafafa);
+    }
+
+    .coming-soon-overlay h2 {
+        margin: 0;
+        font-size: 32px;
+        letter-spacing: .5px;
+        color: var(--ink, #222);
+        text-align: center;
+    }
+</style>
+<div class="coming-soon-overlay">
+    <h2>NOTHING TO SEE HERE YET!</h2>
+</div>
+
 </body>
 
 </html>
