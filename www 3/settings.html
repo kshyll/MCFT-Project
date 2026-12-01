@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management | MCFT</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/settings.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="workspace-page">
+
+    <aside class="sidebar">
+        <nav class="navigation">
+            <img class="brand-mark" src="img/MCFT_Logo_Marque_FullColour_RGB.webp" alt="MCFT Logo" />
+
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link" title="Dashboard" data-tooltip="Dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="employees.html" class="nav-link" title="Employees" data-tooltip="Employees">
+                        <i data-lucide="users"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="skills.html" class="nav-link" title="Skills Matrix" data-tooltip="Skills Matrix">
+                        <i data-lucide="brain"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="competencies.html" class="nav-link" title="Competencies" data-tooltip="Competencies">
+                        <i data-lucide="layers"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="certifications.html" class="nav-link" title="Certifications" data-tooltip="Certifications">
+                        <i data-lucide="award"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="training.html" class="nav-link" title="Training" data-tooltip="Training">
+                        <i data-lucide="graduation-cap"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="nav-link" title="Reports" data-tooltip="Reports">
+                        <i data-lucide="bar-chart-2"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link active" title="Settings" data-tooltip="Settings">
+                    <i data-lucide="settings"></i>
+                </a>
+            </div>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar" id="topbar">
+            <div class="page-heading" id="page-heading">
+                <h1 id="page-title">User Management</h1>
+                <p id="page-subtitle">Invite team members and manage application access.</p>
+            </div>
+
+            <div class="header-actions" id="header-actions">
+                <div class="user-profile" id="user-profile">
+                    <img id="user-avatar" src="img/profile.jpg" alt="User Profile">
+                    <div class="user-info">
+                        <h4 id="user-name"></h4>
+                        <span id="user-role"></span>
+                    </div>
+                </div>
+
+                <button class="logout-btn" id="logout-button" title="Logout" aria-label="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="dashboard-content" id="account-controls" hidden>
+            <section class="workspace-panel">
+                <h2>Master data</h2>
+                <a class="table-btn" href="catalog.html">Manage reference values</a>
+            </section>
+            <section class="workspace-panel">
+                <h2>Send an email invitation</h2>
+                <p>Available when app invitations are configured. You can also create logins in Supabase and assign their role below.</p>
+                <form id="invite-form" class="account-form">
+                    <label>Email <input name="email" type="email" required maxlength="254"></label>
+                    <label>Access
+                        <select name="role">
+                            <option value="employee">Employee</option>
+                            <option value="manager">Manager</option>
+                        </select>
+                    </label>
+                    <label>Employee number <input name="employeeNo" maxlength="100" placeholder="000002"></label>
+                    <button type="submit" class="table-btn">Send invitation</button>
+                </form>
+                <p id="account-status" role="status" aria-live="polite"></p>
+            </section>
+            <section class="workspace-panel">
+                <h2>Accounts</h2>
+                <p><a href="https://supabase.com/dashboard/project/pmnkooqadiukqvinxyny/auth/users" target="_blank" rel="noopener">Create a login in Supabase</a>, then reload this page to assign access.</p>
+                <label>Filter this page <input type="search" id="account-filter" placeholder="Search email"></label>
+                <div class="account-table"><table>
+                    <thead><tr><th>Email</th><th>Access</th><th>Action</th></tr></thead>
+                    <tbody id="account-rows"></tbody>
+                </table></div>
+                <button id="previous-accounts" class="table-btn" disabled>Previous</button>
+                <button id="next-accounts" class="table-btn" disabled>Next</button>
+            </section>
+        </section>
+        <p id="settings-denied" hidden>Administrator access is required.</p>
+    </main>
+    <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+
+    <script src="js/api.js"></script>
+    <script src="js/session.js"></script>
+
+    <script src="js/settings.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

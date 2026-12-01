@@ -1,0 +1,144 @@
+#account-controls[hidden] {
+    display: none;
+}
+
+#account-controls .workspace-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+}
+
+.account-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    margin: 12px 0;
+}
+
+.account-form label {
+    display: grid;
+    gap: 4px;
+}
+
+.account-form input,
+.account-form select,
+.account-table select {
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+}
+
+.account-table {
+    overflow-x: auto;
+    margin: 12px 0;
+}
+
+.account-table table {
+    width: 100%;
+    text-align: left;
+}
+
+.account-table th,
+.account-table td {
+    padding: 8px;
+}
+
+.account-form label[hidden] {
+    display: none;
+}
+
+.mcft-workspace {
+    padding: 20px;
+}
+
+.mcft-results {
+    padding-left: 24px;
+}
+
+.mcft-results li {
+    margin: 10px 0;
+}
+
+.verification-workspace {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.workspace-section-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.workspace-section-heading h2,
+.workspace-section-heading h3 {
+    margin: 0;
+}
+
+.workspace-empty {
+    margin-top: 16px;
+    padding: 20px;
+    background: var(--blue-soft);
+    border-radius: 12px;
+}
+
+.workspace-empty h3,
+.workspace-empty p {
+    margin: 0;
+}
+
+.workspace-empty h3 + p,
+.workspace-empty p + a {
+    margin-top: 10px;
+}
+
+.verification-records article {
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.workspace-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.workspace-stats p {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    color: #544956;
+}
+
+.workspace-stats strong {
+    display: block;
+    color: var(--ink);
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.mcft-workspace > h2:first-child,
+.workspace-panel > h2:first-child { margin-top: 0; }
+
+.account-form label { font-size: 14px; }
+.account-form :is(input, select, button) { min-height: 40px; box-sizing: border-box; }
+.account-form .table-btn { font-size: 13px; }
+.account-table th { background: var(--blue-soft); }
+
+@media (max-width: 600px) {
+    form.account-form { display: grid; grid-template-columns: minmax(0, 1fr); }
+    form.account-form :is(input, select) { width: 100%; }
+}
+[hidden] { display: none !important; }

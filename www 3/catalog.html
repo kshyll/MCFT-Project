@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reference values | MCFT</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/settings.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="workspace-page">
+
+    <aside class="sidebar">
+        <nav class="navigation">
+            <img class="brand-mark" src="img/MCFT_Logo_Marque_FullColour_RGB.webp" alt="MCFT Logo" />
+
+            <ul>
+                <li>
+                    <a href="index.html" class="nav-link" title="Dashboard" data-tooltip="Dashboard">
+                        <i data-lucide="layout-dashboard"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="employees.html" class="nav-link" title="Employees" data-tooltip="Employees">
+                        <i data-lucide="users"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="skills.html" class="nav-link" title="Skills Matrix" data-tooltip="Skills Matrix">
+                        <i data-lucide="brain"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="competencies.html" class="nav-link" title="Competencies" data-tooltip="Competencies">
+                        <i data-lucide="layers"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="certifications.html" class="nav-link" title="Certifications" data-tooltip="Certifications">
+                        <i data-lucide="award"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="training.html" class="nav-link" title="Training" data-tooltip="Training">
+                        <i data-lucide="graduation-cap"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="reports.html" class="nav-link" title="Reports" data-tooltip="Reports">
+                        <i data-lucide="bar-chart-2"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-bottom">
+                <a href="settings.html" class="nav-link active" title="Settings" data-tooltip="Settings">
+                    <i data-lucide="settings"></i>
+                </a>
+            </div>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <header class="topbar" id="topbar">
+            <div class="page-heading" id="page-heading">
+                <h1 id="page-title">Reference values</h1>
+                <p id="page-subtitle">Maintain departments, positions, and qualification categories.</p>
+            </div>
+
+            <div class="header-actions" id="header-actions">
+                <div class="user-profile" id="user-profile">
+                    <img id="user-avatar" src="img/profile.jpg" alt="User Profile">
+                    <div class="user-info">
+                        <h4 id="user-name"></h4>
+                        <span id="user-role"></span>
+                    </div>
+                </div>
+
+                <button class="logout-btn" id="logout-button" title="Logout" aria-label="Logout">
+                    <i data-lucide="log-out"></i>
+                </button>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+            <section class="panel">
+                <form id="catalog-form" class="account-form" hidden>
+                    <label>Category<select name="kind"><option value="department">Departments</option><option value="position">Positions</option><option value="skill_category">Skill categories</option><option value="certification_type">Certification types</option><option value="training_type">Training types</option></select></label>
+                    <label>Value<input name="value" required maxlength="160"></label>
+                    <label>Label<input name="label" required maxlength="160"></label>
+                    <label>Department for position<select name="parent_value"><option value="">Choose department</option></select></label>
+                    <button class="table-btn">Save value</button>
+                </form>
+                <p id="catalog-status" role="status">Loading reference values…</p>
+                <div class="account-table"><table><thead><tr><th>Category</th><th>Value</th><th>Label</th></tr></thead><tbody id="catalog-rows"></tbody></table></div>
+                <a href="settings.html">Back to user management</a>
+            </section>
+        </section>
+    </main>
+    <script src="https://unpkg.com/lucide@1.84.0/dist/umd/lucide.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+
+    <script src="js/api.js"></script>
+    <script src="js/session.js"></script>
+
+    <script src="js/catalog.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
