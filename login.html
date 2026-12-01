@@ -4,75 +4,473 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | MCFT</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>Sign in | MCFT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        .login-wrap {
-            min-height: 100vh;
-            display: grid;
-            place-items: center;
+        :root {
+            --pink: #e21b87;
+            --pink-soft: #f8d6e9;
+            --pink-pale: #fff1f8;
+            --blue: #8fb8f1;
+            --blue-soft: #edf5ff;
+            --red: #dc2626;
+            --ink: #101010;
+            --muted: #777;
+            --line: #d8d8d8;
+            --border: #ebebeb;
+            --surface: #fff;
+            --bg: #fafafa;
+            --shadow: 0 10px 24px rgba(0, 0, 0, .08);
+            --radius: 17px;
         }
 
-        .login-card {
-            background: var(--surface);
-            padding: 32px;
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Inter, Arial, sans-serif;
+            letter-spacing: -0.4px;
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 25px;
+            padding: 25px;
+        }
+
+        /* Left: brand panel (same gradient as the dashboard sidebar) */
+        .brand-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 48px;
             border-radius: var(--radius);
+            background: linear-gradient(180deg, var(--pink-soft) 0%, var(--blue-soft) 100%);
             box-shadow: var(--shadow);
-            width: 320px;
+        }
+
+        .brand-mark {
+            width: 56px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .brand-copy h1 {
+            margin: 0 0 10px;
+            max-width: 440px;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -1.2px;
+        }
+
+        .brand-copy p {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 500;
+            color: #4a4a4a;
+        }
+
+        .feature-list {
             display: flex;
             flex-direction: column;
             gap: 12px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
         }
 
-        .login-card input {
-            padding: 12px 14px;
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            max-width: 440px;
+            background: rgba(255, 255, 255, .72);
+            border-radius: 14px;
+        }
+
+        .feature-icon {
+            flex: none;
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+        }
+
+        .feature-icon.pink {
+            background: var(--pink-pale);
+            color: var(--pink);
+        }
+
+        .feature-icon.blue {
+            background: var(--blue-soft);
+            color: #3b7bd6;
+        }
+
+        .feature-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 1.8;
+        }
+
+        .feature-list h3 {
+            margin: 0 0 2px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .feature-list span {
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        /* Right: sign-in card */
+        .form-side {
+            display: grid;
+            place-items: center;
+            padding: 16px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 36px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .login-card h2 {
+            margin: 0 0 6px;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.8px;
+        }
+
+        .login-card .sub {
+            margin: 0 0 26px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .field {
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .field>span {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap>svg.lead {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            width: 18px;
+            height: 18px;
+            transform: translateY(-50%);
+            stroke-width: 1.8;
+            color: var(--muted);
+            pointer-events: none;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 48px;
+            padding: 0 44px 0 42px;
+            font: inherit;
+            font-size: 14px;
+            letter-spacing: -0.2px;
+            color: var(--ink);
+            background: var(--bg);
             border: 1px solid var(--line);
             border-radius: 12px;
-            font: inherit;
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
         }
 
-        .login-card button {
-            padding: 12px;
+        .input-wrap input::placeholder {
+            color: #a3a3a3;
+        }
+
+        .input-wrap input:focus {
+            outline: none;
+            background: var(--surface);
+            border-color: var(--pink);
+            box-shadow: 0 0 0 4px var(--pink-pale);
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            width: 36px;
+            height: 36px;
+            transform: translateY(-50%);
+            display: grid;
+            place-items: center;
+            color: var(--muted);
+            background: none;
             border: 0;
-            border-radius: 12px;
+            border-radius: 10px;
             cursor: pointer;
-            font: inherit;
-            color: #fff;
-            background: linear-gradient(90deg, #e21b87, #8fb8f1);
+        }
+
+        .toggle-pw:hover {
+            color: var(--ink);
+            background: var(--blue-soft);
+        }
+
+        .toggle-pw:focus-visible,
+        .submit-btn:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 2px;
+        }
+
+        .toggle-pw svg {
+            width: 18px;
+            height: 18px;
+            stroke-width: 1.8;
         }
 
         #login-error {
-            color: #dc2626;
-            font-size: 12px;
-            min-height: 16px;
-            margin: 0;
+            display: none;
+            margin: 0 0 16px;
+            padding: 10px 12px;
+            font-size: 13px;
+            color: var(--red);
+            background: #fef2f2;
+            border-radius: 10px;
+        }
+
+        #login-error.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            height: 48px;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(90deg, #e21b87, #8fb8f1);
+            border: 0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: filter .2s ease, transform .1s ease;
+        }
+
+        .submit-btn:hover {
+            filter: brightness(1.05);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+
+        .submit-btn:disabled {
+            cursor: wait;
+            filter: grayscale(.3) opacity(.75);
+        }
+
+        .help {
+            margin: 22px 0 0;
+            font-size: 12.5px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        @media (max-width: 900px) {
+            .login-page {
+                grid-template-columns: 1fr;
+                padding: 16px;
+            }
+
+            .brand-panel {
+                padding: 28px;
+                gap: 24px;
+            }
+
+            .brand-copy h1 {
+                font-size: 28px;
+            }
+
+            .feature-list {
+                display: none;
+            }
+
+            .form-side {
+                padding: 0;
+            }
+
+            .login-card {
+                padding: 28px 24px;
+            }
         }
     </style>
 </head>
 
 <body>
-    <main class="login-wrap">
-        <form class="login-card" id="login-form">
-            <h2>Sign in</h2>
-            <input id="email" type="email" placeholder="Email" autocomplete="username">
-            <input id="password" type="password" placeholder="Password" autocomplete="current-password">
-            <p id="login-error"></p>
-            <button type="submit" id="login-btn">Sign in</button>
-        </form>
+    <main class="login-page">
+
+        <section class="brand-panel">
+            <img class="brand-mark" src="MCFT_Logo_Marque_FullColour_RGB.webp" alt="MCFT logo">
+
+            <div class="brand-copy">
+                <h1>Employee Skills &amp; Competency Management</h1>
+                <p>Monitor. Develop. Empower.</p>
+            </div>
+
+            <ul class="feature-list">
+                <li>
+                    <div class="feature-icon pink"><i data-lucide="brain"></i></div>
+                    <div>
+                        <h3>Skills matrix</h3>
+                        <span>See who is skilled in what, across every department.</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon blue"><i data-lucide="award"></i></div>
+                    <div>
+                        <h3>Certifications</h3>
+                        <span>Catch expiring and unverified certificates early.</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="feature-icon pink"><i data-lucide="graduation-cap"></i></div>
+                    <div>
+                        <h3>Training</h3>
+                        <span>Track completion and close development gaps.</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="form-side">
+            <form class="login-card" id="login-form" novalidate>
+                <h2>Welcome back</h2>
+                <p class="sub">Sign in to your MCFT account.</p>
+
+                <label class="field">
+                    <span>Email</span>
+                    <div class="input-wrap">
+                        <i data-lucide="mail" class="lead"></i>
+                        <input id="email" type="email" placeholder="name@company.com" autocomplete="username" required>
+                    </div>
+                </label>
+
+                <label class="field">
+                    <span>Password</span>
+                    <div class="input-wrap">
+                        <i data-lucide="lock" class="lead"></i>
+                        <input id="password" type="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+                        <button type="button" class="toggle-pw" id="toggle-pw" aria-label="Show password">
+                            <i data-lucide="eye"></i>
+                        </button>
+                    </div>
+                </label>
+
+                <p id="login-error" role="alert"></p>
+
+                <button type="submit" class="submit-btn" id="login-btn">Sign in</button>
+
+                <p class="help">Need access? Ask your HR administrator to create an account.</p>
+            </form>
+        </section>
+
     </main>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        const db = supabase.createClient('https://pmnkooqadiukqvinxyny.supabase.co', 'sb_publishable__xcv8rWT-h-EEDuhFqSBAA_w5kdf_PR');
+        const db = supabase.createClient(
+            'https://pmnkooqadiukqvinxyny.supabase.co',
+            'sb_publishable_HQ_U1PrRwEiOFRdbXeeyOw_i2E3PSGV'
+        );
 
-        document.getElementById('login-form').addEventListener('submit', async (event) => {
+        lucide.createIcons();
+
+        const form = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const errorBox = document.getElementById('login-error');
+        const submitBtn = document.getElementById('login-btn');
+        const toggleBtn = document.getElementById('toggle-pw');
+
+        function showError(message) {
+            errorBox.textContent = message;
+            errorBox.classList.add('show');
+        }
+
+        function clearError() {
+            errorBox.textContent = '';
+            errorBox.classList.remove('show');
+        }
+
+        // Already signed in? Go straight to the dashboard.
+        db.auth.getSession().then(function (result) {
+            if (result.data.session) {
+                location.replace('index.html');
+            }
+        });
+
+        toggleBtn.addEventListener('click', function () {
+            const show = passwordInput.type === 'password';
+            passwordInput.type = show ? 'text' : 'password';
+            toggleBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            toggleBtn.innerHTML = '<i data-lucide="' + (show ? 'eye-off' : 'eye') + '"></i>';
+            lucide.createIcons();
+        });
+
+        form.addEventListener('submit', async function (event) {
             event.preventDefault();
-            const { error } = await db.auth.signInWithPassword({
-                email: document.getElementById('email').value.trim(),
-                password: document.getElementById('password').value,
-            });
-            if (error) document.getElementById('login-error').textContent = error.message;
-            else location.href = 'index.html';
+            clearError();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value;
+
+            if (!email || !password) {
+                showError('Enter your email and password.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Signing in...';
+
+            const { error } = await db.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                showError(
+                    error.message === 'Invalid login credentials'
+                        ? 'Incorrect email or password. Check them and try again.'
+                        : error.message
+                );
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign in';
+                return;
+            }
+
+            location.href = 'index.html';
         });
     </script>
 </body>
