@@ -94,10 +94,14 @@ body {
 .navigation {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     gap: 30px;
     height: 100%;
+}
+
+.navigation .sidebar-bottom {
+    margin-top: auto;
 }
 
 .brand-mark {
@@ -526,6 +530,7 @@ body {
 
 .table-container {
     width: 100%;
+    max-height: 250px;
     overflow-x: auto;
 }
 
@@ -614,6 +619,10 @@ td a {
 /* =========================
    EMPLOYEE PROFILE PANEL
 ========================= */
+
+.employee-panel{
+    max-height: fit-content;
+}
 
 .empty-profile-state {
     min-height: 360px;

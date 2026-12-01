@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | MCFT</title>
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/auth.css" />
     <style>
         .login-wrap {
             min-height: 100vh;
@@ -18,7 +19,7 @@
             padding: 32px;
             border-radius: var(--radius);
             box-shadow: var(--shadow);
-            width: 320px;
+            width: 25vw;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -41,6 +42,47 @@
             background: linear-gradient(90deg, #e21b87, #8fb8f1);
         }
 
+        .login-card a {
+            color: var(--muted);
+            font-size: 12px;
+            text-align: left;
+        }
+
+        .welcome-text {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 12px;
+            gap: 4px;
+            text-align: flex-start;
+        }
+
+        .welcome-text h2 {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .welcome-text p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .welcome-text h2, p {
+            margin: 0;
+        }
+
+        .field-label {
+            font-size: 12px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .email-field, .password-field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
         #login-error {
             color: #dc2626;
             font-size: 12px;
@@ -54,10 +96,24 @@
 <body>
     <main class="login-wrap">
         <form class="login-card" id="login-form">
-            <h2>Sign in</h2>
-            <input id="email" type="email" placeholder="Email" autocomplete="username" required>
+            <img class="auth-brand" src="img/MCFT_Logo_Marque_FullColour_RGB.webp" alt="MCFT">
+            <div class="welcome-text">
+                <h2>Welcome Back!</h2>
+                <p>Sign in to your MCFT account.</p>
+            </div>
+
+        <div class="email-field">
+            <p class="field-label">Email</p>
+            <input id="email" type="email" placeholder="name@company.com" autocomplete="username" required>
+        </div>
+
+        <div class="password-field">
+            <p class="field-label">Password</p>
             <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        </div>
+
             <p id="login-error" role="alert"></p>
+
             <button type="submit" id="login-btn">Sign in</button>
         <a href="password.html">Forgot your password?</a>
         </form>
